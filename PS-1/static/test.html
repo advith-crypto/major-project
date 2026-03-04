@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>API Test - Explanations</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        .test-btn {
+            background: #667eea;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        .test-btn:hover {
+            background: #5568d3;
+        }
+
+        .result {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .success {
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        .error {
+            color: #ef4444;
+            font-weight: bold;
+        }
+
+        .explanation-card {
+            background: #f9fafb;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+        }
+
+        pre {
+            background: #1f2937;
+            color: #10b981;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🧪 API Explanation Test</h1>
+    <p>This page tests if the API is returning explanations correctly.</p>
+
+    <button class="test-btn" onclick="testAPI()">🚀 Test API Explanations</button>
+
+    <div id="status"></div>
+    <div id="results"></div>
+
+    <script>
+        async function testAPI() {
+            const statusDiv = document.getElementById('status');
+            const resultsDiv = document.getElementById('results');
+
+            statusDiv.innerHTML = '<p>⏳ Testing API... Please wait 30-60 seconds...</p>';
+            resultsDiv.innerHTML = '';
+
+            try {
+                const response = await fetch('http://localhost:8000/api/recommend', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        N: 90,
+                        P: 42,
+                        K: 43,
+                        ph: 6.5,
+                        soil_type: "Clayey",
+                        season: "Kharif",
+                        water_level_index: 8.9,
+                        latitude: 21.1458,
+                        longitude: 79.0882
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                // Check if explanations exist
+                if (data.explanations && data.explanations.length > 0) {
+                    statusDiv.innerHTML = `
+                        <div class="result">
+                            <p class="success">✅ SUCCESS! API is returning explanations!</p>
+                            <p>Number of explanations: <strong>${data.explanations.length}</strong></p>
+                            <p>Winner crop: <strong>${data.winner.toUpperCase()}</strong></p>
+                            <p>Winner score: <strong>${(data.winner_score * 100).toFixed(1)}%</strong></p>
+                        </div>
+                    `;
+
+                    // Display each explanation
+                    let html = '<h2>📊 Explanations:</h2>';
+                    data.explanations.forEach((exp, index) => {
+                        html += `
+                            <div class="explanation-card">
+                                <h3>#${exp.rank}. ${exp.crop.toUpperCase()} (Score: ${(exp.final_score * 100).toFixed(1)}%)</h3>
+                                
+                                <h4>📋 Overall Recommendation:</h4>
+                                <p>${exp.overall_recommendation}</p>
+                                
+                                <h4>🌱 Soil & Weather Suitability:</h4>
+                                <p>${exp.suitability_explanation}</p>
+                                
+                                <h4>📰 Market Sentiment:</h4>
+                                <p>${exp.market_sentiment_explanation}</p>
+                                
+                                <h4>💰 Price Trends:</h4>
+                                <p>${exp.price_trend_explanation}</p>
+                                
+                                <h4>📈 Key Factors:</h4>
+                                <ul>
+                                    <li>Soil/Weather Match: ${exp.key_factors.soil_weather_match}</li>
+                                    <li>Market Sentiment: ${exp.key_factors.market_sentiment}</li>
+                                    <li>Price Trend: ${exp.key_factors.price_trend}</li>
+                                </ul>
+                            </div>
+                        `;
+                    });
+
+                    resultsDiv.innerHTML = html;
+
+                    // Also show raw JSON
+                    resultsDiv.innerHTML += `
+                        <h2>📄 Raw JSON Response:</h2>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+
+                } else {
+                    statusDiv.innerHTML = `
+                        <div class="result">
+                            <p class="error">❌ ERROR: No explanations in response!</p>
+                            <p>The API responded but didn't include explanations.</p>
+                        </div>
+                    `;
+                    resultsDiv.innerHTML = `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+                }
+
+            } catch (error) {
+                statusDiv.innerHTML = `
+                    <div class="result">
+                        <p class="error">❌ ERROR: ${error.message}</p>
+                        <p>Make sure the API server is running: <code>python api_server.py</code></p>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+
+</html>

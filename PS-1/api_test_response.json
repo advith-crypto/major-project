@@ -1,0 +1,115 @@
+{
+  "weather": {
+    "temperature": 25.092087702573878,
+    "humidity": 48.43183984747378,
+    "rainfall": 2.298760724499523
+  },
+  "rf_predictions": {
+    "muskmelon": 0.41,
+    "rice": 0.23,
+    "jute": 0.07,
+    "cotton": 0.06
+  },
+  "sentiment_scores": {
+    "muskmelon": 0.49465873015873013,
+    "rice": 0.5344810606060606,
+    "jute": 0.5164230103230103,
+    "cotton": 0.54625
+  },
+  "price_coefficients": {
+    "rice": 0.0,
+    "cotton": 1.0,
+    "muskmelon": null,
+    "jute": null
+  },
+  "final_ranking": [
+    {
+      "crop": "muskmelon",
+      "rf_score": 0.41,
+      "sentiment_score": 0.49465873015873013,
+      "price_coefficient": 0.5,
+      "final_score": 0.435931746031746
+    },
+    {
+      "crop": "rice",
+      "rf_score": 0.23,
+      "sentiment_score": 0.5344810606060606,
+      "price_coefficient": 0.0,
+      "final_score": 0.2678962121212121
+    },
+    {
+      "crop": "cotton",
+      "rf_score": 0.06,
+      "sentiment_score": 0.54625,
+      "price_coefficient": 1.0,
+      "final_score": 0.25125
+    },
+    {
+      "crop": "jute",
+      "rf_score": 0.07,
+      "sentiment_score": 0.5164230103230103,
+      "price_coefficient": 0.5,
+      "final_score": 0.20228460206460208
+    }
+  ],
+  "winner": "muskmelon",
+  "winner_score": 0.435931746031746,
+  "explanations": [
+    {
+      "crop": "muskmelon",
+      "rank": 1,
+      "final_score": 0.435931746031746,
+      "overall_recommendation": "**RECOMMENDED**\n\nThis is our best option based on your conditions. The recommendation is primarily driven by soil and weather conditions, with a final confidence score of 43.6%.",
+      "suitability_explanation": "Our AI model is moderately confident that muskmelon is moderately suitable for your conditions. This is because your soil has good nutrient levels (N:90.0, P:42.0, K:43.0), the soil pH (6.5) is ideal for most crops, the forecasted temperature (25.1\u00b0C) is favorable, expected rainfall (2mm) is low, irrigation may be needed, water availability is excellent.",
+      "market_sentiment_explanation": "Recent news and market analysis for muskmelon shows neutral sentiment. This indicates stable market conditions. Market conditions are stable but monitor trends closely.",
+      "price_trend_explanation": "Based on 5-year price history, muskmelon shows a stable price trend with moderate profit potential. Prices have been relatively stable.",
+      "key_factors": {
+        "soil_weather_match": "41.0%",
+        "market_sentiment": "49.5%",
+        "price_trend": "50.0%"
+      }
+    },
+    {
+      "crop": "rice",
+      "rank": 2,
+      "final_score": 0.2678962121212121,
+      "overall_recommendation": "**GOOD ALTERNATIVE**\n\nConsider this as a strong second choice. The recommendation is primarily driven by soil and weather conditions, with a final confidence score of 26.8%.",
+      "suitability_explanation": "Our AI model is less confident that rice is less suitable for your conditions. This is because your soil has good nutrient levels (N:90.0, P:42.0, K:43.0), the soil pH (6.5) is ideal for most crops, the forecasted temperature (25.1\u00b0C) is favorable, expected rainfall (2mm) is low, irrigation may be needed, water availability is excellent.",
+      "market_sentiment_explanation": "Recent news and market analysis for rice shows neutral sentiment. This indicates stable market conditions. Market conditions are favorable for this crop.",
+      "price_trend_explanation": "Based on 5-year price history, rice shows a declining price trend with challenging profit margins. Recent price trends have been unfavorable.",
+      "key_factors": {
+        "soil_weather_match": "23.0%",
+        "market_sentiment": "53.4%",
+        "price_trend": "N/A"
+      }
+    },
+    {
+      "crop": "cotton",
+      "rank": 3,
+      "final_score": 0.25125,
+      "overall_recommendation": "**VIABLE OPTION**\n\nThis could work well as a backup crop. The recommendation is primarily driven by market sentiment, with a final confidence score of 25.1%.",
+      "suitability_explanation": "Our AI model is less confident that cotton is less suitable for your conditions. This is because your soil has good nutrient levels (N:90.0, P:42.0, K:43.0), the soil pH (6.5) is ideal for most crops, the forecasted temperature (25.1\u00b0C) is favorable, expected rainfall (2mm) is low, irrigation may be needed, water availability is excellent.",
+      "market_sentiment_explanation": "Recent news and market analysis for cotton shows neutral sentiment. This indicates stable market conditions. Market conditions are favorable for this crop.",
+      "price_trend_explanation": "Based on 5-year price history, cotton shows a strong upward price trend with excellent profit potential. This crop shows strong profitability trends.",
+      "key_factors": {
+        "soil_weather_match": "6.0%",
+        "market_sentiment": "54.6%",
+        "price_trend": "100.0%"
+      }
+    },
+    {
+      "crop": "jute",
+      "rank": 4,
+      "final_score": 0.20228460206460208,
+      "overall_recommendation": "**POSSIBLE CHOICE**\n\nConsider this if other options don't fit your needs. The recommendation is primarily driven by market sentiment, with a final confidence score of 20.2%.",
+      "suitability_explanation": "Our AI model is less confident that jute is less suitable for your conditions. This is because your soil has good nutrient levels (N:90.0, P:42.0, K:43.0), the soil pH (6.5) is ideal for most crops, the forecasted temperature (25.1\u00b0C) is favorable, expected rainfall (2mm) is low, irrigation may be needed, water availability is excellent.",
+      "market_sentiment_explanation": "Recent news and market analysis for jute shows neutral sentiment. This indicates stable market conditions. Market conditions are favorable for this crop.",
+      "price_trend_explanation": "Based on 5-year price history, jute shows a stable price trend with moderate profit potential. Prices have been relatively stable.",
+      "key_factors": {
+        "soil_weather_match": "7.0%",
+        "market_sentiment": "51.6%",
+        "price_trend": "50.0%"
+      }
+    }
+  ]
+}
